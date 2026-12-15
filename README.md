@@ -1,27 +1,78 @@
 # easyQueue
-linear queue data structure implemented using arrays in c++
 
+A linear queue data structure implemented using arrays in C++.
 
+## Features
 
-usage
------
+- Fixed-size queue backed by a plain array (`queue_using_array.h`)
+- `enqueue(value)` appends at the end (prints an overflow error when full)
+- `dequeue()` removes and returns the front value, shifting the rest
+  forward (prints an underflow error and returns `0` when empty)
+- `display()` prints the whole queue
+- Interactive menu driver (`driver.cpp`) for trying it from the terminal
 
-The queue class can be accessed simply by including the provided header file
-The class provides 3 functions namely
-enqueue, dequeue, display and is initialized at the time of object creating using constructors.
-to create a queue, declare the object with the size of the queue                                                                                      
- $ class queue Queue( SIZE )                                                                               
-  
-The queue can then be edited using the aforementioned functions                                                                                      
-to add a value to the end of the queue, use the enqueue function                                                                                       
- $ Queue.enqueue(VALUE);                                                                 
-  
-To delete the first value, use the dequeue function                                                                       
- $ int deletedValue = Queue.dequeue();                                                                             
-this function returns the deleted value                                                                           
- 
-To display the whole queue, use the display function                                                           
- $ Queue.display();                                                                      
+## Quick start
+
+Requires a C++ compiler (e.g. g++):
+
+```bash
+git clone https://github.com/nkitan/easyQueue
+cd easyQueue
+g++ -std=c++17 -o easyqueue driver.cpp
+./easyqueue
+```
+
+## Usage
+
+### Interactive driver
+
+The driver first asks for the size of the queue, then shows a menu:
+
+```
+1. ENQUEUE
+2. DEQUEUE
+3. DISPLAY
+ENTER CHOICE: 
+```
+
+Example session (create a queue of size 3, enqueue `42`, display, dequeue,
+exit):
+
+```
+3
+1          <- ENQUEUE
+42         <- value to enqueue
+3          <- DISPLAY  (prints:  42 0 0)
+2          <- DEQUEUE  (prints: res - 42)
+4          <- exit
+```
+
+### As a library
+
+Include the header and construct a queue with its capacity:
+
+```cpp
+#include "queue_using_array.h"
+
+queue q(10);          // queue with room for 10 elements
+q.enqueue(42);        // add to the end
+int deleted = q.dequeue();  // remove from the front, returns the value
+q.display();          // print the queue contents
+```
+
+## Project structure
+
+```
+queue_using_array.h   # The queue class (construction, enqueue, dequeue, display)
+driver.cpp            # Interactive menu driver / demo
+```
+
+## Development
+
+```bash
+g++ -std=c++17 -Wall -Wextra -o easyqueue driver.cpp
+./easyqueue
+```
 
 ## License
 
