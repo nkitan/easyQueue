@@ -4,7 +4,11 @@ queue class in c++
 30 July 2020
 */
 
-#include<iostream>
+#pragma once
+
+#include <cstdio>
+#include <cstdlib>
+#include <iostream>
 
 class queue{
      int *array;     // pointer to the array
@@ -13,9 +17,16 @@ class queue{
 
 public:
      queue(int n){                                    // constructs a queue of size n
-      size = n;
-      array = (int*)malloc(sizeof(int)*n);
+      size = n > 0 ? n : 0;
+      array = (int*)malloc(sizeof(int)*size);
      }
+
+     ~queue(){                                        // free the backing array
+      free(array);
+     }
+
+     queue(const queue&) = delete;                    // owns its buffer: no copying
+     queue& operator=(const queue&) = delete;
      
      void display(){                                  // display the queue
          int i = 0;

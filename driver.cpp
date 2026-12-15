@@ -3,7 +3,7 @@
 int main(){
 
     int n = 0;
-    std::cin>>n;
+    if(!(std::cin>>n)) return 1;
 
     class queue Q(n);
     int result = 0;
@@ -14,13 +14,14 @@ while(run){
     std::cout<<"\n1. ENQUEUE\n";
     std::cout<<"2. DEQUEUE\n";
     std::cout<<"3. DISPLAY\n";
+    std::cout<<"4. EXIT\n";
     std::cout<<"ENTER CHOICE: ";
-    std::cin>>choice;
+    if(!(std::cin>>choice)) break;   // EOF: exit instead of spinning
         
 
     switch(choice){
     case 1:
-        std::cin>>result;
+        if(!(std::cin>>result)) return 0;
         Q.enqueue(result);
         break;
 

@@ -32,6 +32,7 @@ The driver first asks for the size of the queue, then shows a menu:
 1. ENQUEUE
 2. DEQUEUE
 3. DISPLAY
+4. EXIT
 ENTER CHOICE: 
 ```
 
@@ -59,6 +60,10 @@ q.enqueue(42);        // add to the end
 int deleted = q.dequeue();  // remove from the front, returns the value
 q.display();          // print the queue contents
 ```
+
+The queue owns its backing array (freed on destruction) and is therefore
+non-copyable. `display()` prints all `size` slots, including unused ones
+(`0`), which is why the example above shows `42 0 0` for a size-3 queue.
 
 ## Project structure
 
