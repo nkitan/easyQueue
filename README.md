@@ -22,3 +22,7 @@ this function returns the deleted value
  
 To display the whole queue, use the display function                                                           
  $ Queue.display();                                                                      
+
+## License
+
+MIT — see [LICENSE](LICENSE).
